@@ -71,8 +71,16 @@ h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-2px;margin:
 .cat .pup{transition:transform .12s}
 .cat .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:blink 4.5s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
-.cat.hop{animation:hop .5s cubic-bezier(.3,1.6,.6,1)}
-@keyframes hop{40%{transform:translate(-50%,-62%)}}
+.cat svg{transform-origin:50% 90%}
+.cat .paw{display:none;transform-origin:72px 180px}.cat .paw.on{display:inline;animation:wave .35s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.a-hop{animation:hop .55s cubic-bezier(.3,1.6,.6,1)}@keyframes hop{40%{transform:translateY(-14%)}}
+.a-tilt{animation:tilt .8s ease-in-out}@keyframes tilt{30%{transform:rotate(-12deg)}70%{transform:rotate(8deg)}}
+.a-pulse{animation:pulse .7s ease-in-out}@keyframes pulse{30%{transform:scale(1.12)}60%{transform:scale(.95)}}
+.a-lean{animation:lean 1s ease-in-out}@keyframes lean{40%{transform:translateX(6%) rotate(7deg)}}
+.a-sink{animation:sink 2.4s ease-in-out}@keyframes sink{50%{transform:translateY(5%) scaleY(.94)}}
+.a-shake{animation:shake .5s linear}@keyframes shake{20%,60%{transform:translateX(-4%)}40%,80%{transform:translateX(4%)}}
+.a-spin{animation:spin .8s cubic-bezier(.5,0,.3,1)}@keyframes spin{to{transform:rotate(360deg)}}
 .bubble{position:absolute;left:50%;top:6%;transform:translate(-50%,8px) scale(.9);background:var(--card2);border:1.5px solid var(--vl);color:var(--ink);padding:8px 14px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap;opacity:0;transition:.25s;pointer-events:none;font-family:ui-monospace,Menlo,monospace}
 .bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .hint{position:absolute;bottom:2%;left:0;right:0;text-align:center;color:var(--mut);font-size:13px}
@@ -199,8 +207,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     <span class="spk" data-d="12" style="left:2%;top:46%"><svg width="12" height="12" viewBox="0 0 24 24" style="animation-delay:-2.2s"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg></span>
     <span class="spk" data-d="-10" style="right:26%;top:20%"><svg width="22" height="22" viewBox="0 0 24 24" style="animation-delay:-4s"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
     <div class="bubble" id="bubble">hello world!</div>
-    <button class="cat" id="cat" aria-label="Pixel cat — click to say hi"><svg id="catsvg" viewBox="0 0 400 300" shape-rendering="crispEdges"></svg></button>
-    <div class="hint">psst… click the cat</div>
+    <button class="cat" id="cat" aria-label="Pixel cat — click to change her mood"><svg id="catsvg" viewBox="0 0 400 300" shape-rendering="crispEdges"></svg></button>
+    <div class="hint">psst… click the cat (again, and again)</div>
   </div>
 </div></section>
 
@@ -278,39 +286,51 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 
   /* ---------- pixel cat ---------- */
   const P = 16, X0 = 72, Y0 = 20;
-  const head = [
-    "pp..........pp..",
-    "ppp........ppp..",
-    "pdpp......ppdp..",
-    "pddpppppppppddp.",
-    "pppppppppppppppp",
-    "pppppppppppppppp",
-    "pppwwppppppwwppp",
-    "pppwwppppppwwppp",
-    "pppppppddppppppp",
-    "pkkppppppppppkkp",
-    "pppppdppppdppppp",
-    ".pppppddddppppp.",
-    "..pppppppppppp..",
-    "..pppppppppppp..",
-    ".pppppppppppppp.",
-    ".pppppppppppppp.",
-    ".pp.pp....pp.pp."
+  const base = [
+    "pp..........pp..","ppp........ppp..","pdpp......ppdp..","pddpppppppppddp.",
+    "pppppppppppppppp","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp",
+    "pppppppddppppppp","pkkppppppppppkkp","pppppppppppppppp",".pppppppppppppp.",
+    "..pppppppppppp..","..pppppppppppp..",".pppppppppppppp.",".pppppppppppppp.",".pp.pp....pp.pp."
   ];
-  const col = {p:"#8b5cf6", d:"#5b21b6", w:"#ede9fe", k:"#c084fc"};
+  const C = {p:"#8b5cf6", d:"#5b21b6", w:"#ede9fe", k:"#c084fc", g:"#1e1b4b", h:"#f472b6"};
+  const px = (x, y, c, cls = "") => `<rect${cls ? ` class="${cls}"` : ""} x="${X0 + x*P}" y="${Y0 + y*P}" width="${P+.5}" height="${P+.5}" fill="${C[c] || c}"/>`;
   let body = "";
-  head.forEach((r, y) => [...r].forEach((c, x) => {
-    if (c !== ".") body += `<rect x="${X0 + x*P}" y="${Y0 + y*P}" width="${P+.5}" height="${P+.5}" fill="${col[c]}"/>`;
-  }));
-  const tailPx = [[15,15],[16,15],[16,14],[17,14],[17,13],[18,13],[18,12],[18,11],[19,11],[19,10],[19,9]];
-  const tail = tailPx.map(([x,y]) => `<rect x="${X0 + x*P}" y="${Y0 + y*P}" width="${P+.5}" height="${P+.5}" fill="#8b5cf6"/>`).join("");
-  const eye = (x) => `<rect class="pup" x="${X0 + x*P}" y="${Y0 + 6*P}" width="${P}" height="${P}" fill="#1e1b4b"/>
-     <rect class="lid" x="${X0 + x*P}" y="${Y0 + 6*P}" width="${P*2}" height="${P*2}" fill="#8b5cf6"/>`;
-  document.getElementById("catsvg").innerHTML =
-    `<g class="tail">${tail}</g><g class="body">${body}${eye(3)}${eye(11)}</g>`;
+  base.forEach((r, y) => [...r].forEach((c, x) => { if (c !== ".") body += px(x, y, c); }));
+  const tail = [[15,15],[16,15],[16,14],[17,14],[17,13],[18,13],[18,12],[18,11],[19,11],[19,10],[19,9]].map(([x,y]) => px(x, y, "p")).join("");
+  const paw = [[-1,10],[-1,9],[-2,9],[-2,8],[-2,7],[-3,7],[-3,6],[-2,6],[-3,5],[-4,5],[-4,6],[-2,5]].map(([x,y]) => px(x, y, "p")).join("");
+
+  const S = (xs, y, c) => xs.map(x => [x, y, c]);
+  const sockets = [...S([3,4,11,12], 6, "w"), ...S([3,4,11,12], 7, "w")];
+  const smile = [[5,10,"d"],[10,10,"d"],...S([6,7,8,9], 11, "d")];
+  const heart = c => [[c,6,"h"],[c+2,6,"h"],[c,7,"h"],[c+1,7,"h"],[c+2,7,"h"],[c+1,8,"h"]];
+  const xEye = c => [[c,6,"g"],[c+2,6,"g"],[c+1,7,"g"],[c,8,"g"],[c+2,8,"g"]];
+  const moods = [
+    {name:"normal",    say:"hello world!",            act:"hop",   face:[...sockets, ...smile], pupils:true},
+    {name:"wink",      say:"hire Roaa ;)",            act:"tilt",  face:[...S([3,4],6,"w"),...S([3,4],7,"w"),[4,6,"g"],...S([11,12],7,"g"), ...smile]},
+    {name:"love",      say:"I love clean code",       act:"pulse", face:[...heart(2), ...heart(11), ...smile], fx:"♥"},
+    {name:"cool",      say:"deploying to prod…",      act:"lean",  face:[...S([2,3,4,5,6,7,8,9,10,11,12,13,14],6,"g"), ...S([2,3,4,5,11,12,13,14],7,"g"), [3,6,"w"], [11,6,"w"], ...S([6,7,8],11,"d"), [9,10,"d"]]},
+    {name:"happy",     say:"hi there! *waves*",       act:"hop",   face:[[3,6,"g"],[2,7,"g"],[4,7,"g"],[12,6,"g"],[11,7,"g"],[13,7,"g"], ...smile], paw:true},
+    {name:"sleepy",    say:"zzz… npm install",        act:"sink",  face:[...S([3,4,11,12],7,"g"), ...S([7,8],11,"d")], fx:"z"},
+    {name:"surprised", say:"wait… a bug?!",           act:"shake", face:[...S([3,4,11,12],6,"g"), ...S([3,4,11,12],7,"g"), [3,6,"w"], [11,6,"w"], ...S([7,8],10,"g"), ...S([7,8],11,"g")]},
+    {name:"dizzy",     say:"too many open tabs…",     act:"spin",  face:[...xEye(2), ...xEye(11), [5,11,"d"],[6,10,"d"],[7,11,"d"],[8,10,"d"],[9,11,"d"],[10,10,"d"]]}
+  ];
+
+  const catSvg = document.getElementById("catsvg");
+  catSvg.innerHTML = `<g class="tail">${tail}</g><g class="body">${body}<g id="face"></g></g><g class="paw" id="paw">${paw}</g>`;
+  const faceG = document.getElementById("face"), pawG = document.getElementById("paw");
+  let mood = 0, pups = [];
+  const setMood = i => {
+    const m = moods[i];
+    let f = m.face.map(([x,y,c]) => px(x, y, c)).join("");
+    if (m.pupils) f += px(3,6,"g","pup") + px(11,6,"g","pup") +
+      `<rect class="lid" x="${X0+3*P}" y="${Y0+6*P}" width="${P*2}" height="${P*2}" fill="${C.p}"/><rect class="lid" x="${X0+11*P}" y="${Y0+6*P}" width="${P*2}" height="${P*2}" fill="${C.p}"/>`;
+    faceG.innerHTML = f;
+    pawG.classList.toggle("on", !!m.paw);
+    pups = [...faceG.querySelectorAll(".pup")];
+  };
+  setMood(0);
 
   const catBtn = document.getElementById("cat"), stage = document.getElementById("stage");
-  const pups = [...document.querySelectorAll(".pup")];
   const spks = [...document.querySelectorAll(".spk")];
   const glow = document.getElementById("glow");
 
@@ -326,24 +346,32 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     }
   });
 
-  const lines = ["hello world!", "hire Roaa ✨", "console.log('meow')", "</> is my love language", "npm run purr", "git commit -m 'nap'"];
-  let li = 0, bt;
   const bubble = document.getElementById("bubble");
-  catBtn.addEventListener("click", e => {
-    bubble.textContent = lines[li++ % lines.length];
-    bubble.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove("on"), 1800);
-    if (reduce) return;
-    catBtn.classList.remove("hop"); void catBtn.offsetWidth; catBtn.classList.add("hop");
-    const sr = stage.getBoundingClientRect();
-    const cx = (e.clientX || sr.left + sr.width/2) - sr.left, cy = (e.clientY || sr.top + sr.height/2) - sr.top;
+  let bt, back;
+  const burst = (cx, cy, ch) => {
     for (let i = 0; i < 10; i++) {
       const s = document.createElement("span"); s.className = "par";
-      s.textContent = ["✦","+","•","✧"][i % 4];
-      const a = Math.PI*2*i/10, d = 70 + Math.random()*50;
+      s.textContent = ch || ["✦","+","•","✧"][i % 4];
+      if (ch === "♥") s.style.color = "#f472b6";
+      if (ch === "z") { s.style.fontWeight = "700"; s.style.fontSize = (14 + i*2) + "px"; }
+      const a = ch === "z" ? -Math.PI/2 + (i - 5) * .12 : Math.PI*2*i/10, d = 70 + Math.random()*50;
       s.style.left = cx + "px"; s.style.top = cy + "px";
+      s.style.animationDelay = ch === "z" ? i*90 + "ms" : "0ms";
       s.style.setProperty("--x", Math.cos(a)*d + "px"); s.style.setProperty("--y", Math.sin(a)*d + "px");
-      stage.appendChild(s); setTimeout(() => s.remove(), 900);
+      stage.appendChild(s); setTimeout(() => s.remove(), 900 + (ch === "z" ? i*90 : 0));
     }
+  };
+  catBtn.addEventListener("click", e => {
+    mood = (mood + 1) % moods.length;
+    const m = moods[mood];
+    setMood(mood);
+    bubble.textContent = m.say;
+    bubble.classList.add("on"); clearTimeout(bt); bt = setTimeout(() => bubble.classList.remove("on"), 2200);
+    clearTimeout(back); back = setTimeout(() => { mood = 0; setMood(0); }, 7000);
+    if (reduce) return;
+    catSvg.className.baseVal = ""; void catSvg.getBoundingClientRect(); catSvg.classList.add("a-" + m.act);
+    const sr = stage.getBoundingClientRect(), cr = catBtn.getBoundingClientRect();
+    burst(cr.left - sr.left + cr.width/2, cr.top - sr.top + cr.height*.35, m.fx);
   });
 
   /* ---------- typing ---------- */
