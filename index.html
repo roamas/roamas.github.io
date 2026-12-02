@@ -96,6 +96,27 @@ h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-2px;margin:
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px}
 .fact b{display:block;color:var(--v2);font-weight:600;font-size:12px}
+.code{background:#0c0a14;border:1px solid var(--vl);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px -20px rgba(139,92,246,.45);width:100%;max-width:460px;justify-self:center}
+.cbar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:#111018}
+.cbar i{width:11px;height:11px;border-radius:50%;background:#3f3f46}.cbar i:first-child{background:var(--v)}
+.cbar span{margin-left:8px;color:var(--mut);font:13px ui-monospace,Menlo,monospace}
+.replay{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;width:36px;height:30px;cursor:pointer;font-size:15px}
+.replay:hover{color:var(--ink);border-color:var(--vl)}
+.code pre{margin:0;padding:20px 22px;min-height:248px;font:14.5px/1.75 ui-monospace,Menlo,Consolas,monospace;color:#e4e4e7;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .k{color:#c4b5fd}.code .v{color:#93c5fd}.code .s{color:#86efac}.code .b{color:#f9a8d4}.code .cm{color:#71717a}
+.code .cur{display:inline-block;width:8px;height:1.1em;background:var(--v2);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* scroll buddy */
+.buddy{position:fixed;right:14px;top:90px;z-index:15;width:64px;background:none;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s;-webkit-tap-highlight-color:transparent}
+.buddy.show{opacity:1;pointer-events:auto}
+.buddy svg{width:100%;height:auto;display:block}
+.buddy .lb,.buddy .back{display:none}.buddy.f2 .la{display:none}.buddy.f2 .lb{display:inline}
+.buddy.up .face{display:none}.buddy.up .back{display:inline}
+.buddy.walk svg{animation:bob .3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
+.buddy .tip{position:absolute;right:72px;top:8px;background:var(--card2);border:1.5px solid var(--vl);border-radius:10px;padding:6px 10px;font:600 12px ui-monospace,Menlo,monospace;color:var(--ink);white-space:nowrap;opacity:0;transform:translateX(6px);transition:.25s;pointer-events:none}
+.buddy .tip.on,.buddy:hover .tip{opacity:1;transform:none}
+.track{position:fixed;right:45px;top:90px;bottom:90px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px);z-index:14;opacity:0;transition:opacity .4s}
+.track.show{opacity:1}
 .ph{position:relative;max-width:320px;justify-self:center;width:100%;aspect-ratio:681/720}
 .ph::before{content:"";position:absolute;inset:18% 6% 0;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,var(--v),var(--v3))}
 .ph img{position:relative;width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;border-radius:0 0 24px 24px}
@@ -157,6 +178,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 
+@media (max-width:1240px){.code pre{font-size:13.5px}}
 @media (max-width:860px){
  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;max-height:none;text-align:left}
  .stage{max-width:340px;order:-1}
@@ -165,6 +187,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 }
 @media (max-width:600px){
  .links{display:none}
+ .buddy{width:38px;right:4px}.track{display:none}.buddy .tip{right:44px}
  .clist{grid-template-columns:minmax(0,1fr)}
  .item{grid-template-columns:52px minmax(0,1fr);gap:14px}
  .dot{width:52px;height:52px;font-size:12px}
@@ -178,6 +201,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 </head>
 <body>
 <div class="glow" id="glow"></div>
+<div class="track" id="track" aria-hidden="true"></div>
+<button class="buddy" id="buddy" aria-label="Back to top"><span class="tip" id="tip">back to top ↑</span><svg id="buddysvg" viewBox="0 0 80 72" shape-rendering="crispEdges"></svg></button>
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#home">roaa.dev</a>
@@ -217,13 +242,15 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     <h2>About Me</h2>
     <p>I'm a Software Engineering graduate and frontend developer who loves turning ideas into interfaces people enjoy using. My graduation project — an AI-powered CV builder — taught me how to take a product from a blank screen to something real users test and break.</p>
     <p>I'm comfortable across the stack with Firebase, MySQL and REST APIs, and I work with an AI-first workflow using tools like Claude Code and Cursor. I learn new tools fast and enjoy small, fast-moving teams.</p>
-    <div class="facts">
-      <div class="fact"><b>Based in</b>Riyadh, Saudi Arabia</div>
-      <div class="fact"><b>Languages</b>Arabic · English</div>
-      <div class="fact"><b>Status</b>Open to work</div>
-    </div>
   </div>
-  <div class="ph rv"><img src="roaa.png" alt="Portrait of Roaa Almasalmah"></div>
+  <div class="code rv" id="codecard" aria-label="Quick facts about Roaa">
+    <div class="cbar"><i></i><i></i><i></i><span>about-roaa.ts</span><button class="replay" id="replay" aria-label="Replay typing">↻</button></div>
+    <pre id="codeout" aria-hidden="true"></pre>
+    <ul class="sr">
+      <li>Location: Riyadh, Saudi Arabia</li><li>Degree: B.Eng. Software Engineering, 2026</li>
+      <li>Focus: React, TypeScript, accessible UI</li><li>Languages: Arabic, English</li><li>Open to work</li>
+    </ul>
+  </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
@@ -373,6 +400,74 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     const sr = stage.getBoundingClientRect(), cr = catBtn.getBoundingClientRect();
     burst(cr.left - sr.left + cr.width/2, cr.top - sr.top + cr.height*.35, m.fx);
   });
+
+
+  /* ---------- about code card ---------- */
+  const codeLines = [
+    ['<span class="k">const</span> <span class="v">roaa</span> = {'],
+    ['  location: ', '<span class="s">"Riyadh, Saudi Arabia"</span>', ','],
+    ['  degree: ', '<span class="s">"B.Eng. Software Engineering"</span>', ','],
+    ['  graduated: ', '<span class="b">2026</span>', ','],
+    ['  focus: [', '<span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"accessible UI"</span>', '],'],
+    ['  languages: [', '<span class="s">"Arabic"</span>, <span class="s">"English"</span>', '],'],
+    ['  openToWork: ', '<span class="b">true</span>', ','],
+    ['};  <span class="cm">// say hi 👋</span>']
+  ];
+  const codeHTML = codeLines.map(l => l.join("")).join("\n");
+  const codeOut = document.getElementById("codeout");
+  let typingTimer;
+  const typeCode = () => {
+    clearTimeout(typingTimer);
+    if (reduce) { codeOut.innerHTML = codeHTML; return; }
+    let i = 0;
+    const step = () => {
+      // advance over whole tags so markup never breaks
+      if (codeHTML[i] === "<") i = codeHTML.indexOf(">", i) + 1; else i++;
+      codeOut.innerHTML = codeHTML.slice(0, i) + '<span class="cur"></span>';
+      if (i < codeHTML.length) typingTimer = setTimeout(step, codeHTML[i-1] === "\n" ? 120 : 18);
+    };
+    step();
+  };
+  const codeCard = document.getElementById("codecard");
+  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { typeCode(); o.disconnect(); } }), {threshold: .4}).observe(codeCard);
+  document.getElementById("replay").addEventListener("click", typeCode);
+
+  /* ---------- scroll buddy ---------- */
+  const bp = 4, bx = (x) => x*bp + 2;
+  const bBody = ["pp..........pp..","ppp........ppp..","pdpp......ppdp..","pddpppppppppddp.","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp","pppppppppppppppp",".pppppppppppppp.","..pppppppppppp..","..pppppppppppp..",".pppppppppppppp.",".pppppppppppppp."];
+  const brect = (x, y, c) => `<rect x="${bx(x)}" y="${y*bp + 2}" width="${bp+.3}" height="${bp+.3}" fill="${C[c] || c}"/>`;
+  let bsvg = "";
+  bBody.forEach((r, y) => [...r].forEach((c, x) => { if (c !== ".") bsvg += brect(x, y, c); }));
+  const bFace = [[3,6,"w"],[4,6,"w"],[3,7,"w"],[4,7,"w"],[11,6,"w"],[12,6,"w"],[11,7,"w"],[12,7,"w"],[4,7,"g"],[12,7,"g"],[7,8,"d"],[8,8,"d"],[1,9,"k"],[2,9,"k"],[13,9,"k"],[14,9,"k"],[5,10,"d"],[10,10,"d"],[6,11,"d"],[7,11,"d"],[8,11,"d"],[9,11,"d"]].map(([x,y,c]) => brect(x,y,c)).join("");
+  const bBack = [[4,4,"d"],[7,3,"d"],[8,3,"d"],[11,4,"d"],[6,6,"d"],[9,6,"d"]].map(([x,y,c]) => brect(x,y,c)).join("");
+  const legsA = [1,2,4,5,10,11,13,14].map(x => brect(x, 16, "p")).join("");
+  const legsB = [2,3,5,6,9,10,12,13].map(x => brect(x, 16, "p")).join("");
+  document.getElementById("buddysvg").innerHTML = bsvg + `<g class="face">${bFace}</g><g class="back">${bBack}</g><g class="la">${legsA}</g><g class="lb">${legsB}</g>`;
+
+  const buddy = document.getElementById("buddy"), track = document.getElementById("track"), tip = document.getElementById("tip");
+  const hero = document.getElementById("home");
+  let lastY = scrollY, walkT, stepT, f = false;
+  const moveBuddy = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const prog = max > 0 ? scrollY / max : 0;
+    const show = scrollY > hero.offsetHeight * .55;
+    buddy.classList.toggle("show", show); track.classList.toggle("show", show);
+    const top = 90 + prog * (innerHeight - 90 - 90 - buddy.offsetHeight + 20);
+    buddy.style.top = top + "px";
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (dy !== 0) {
+      buddy.classList.toggle("up", dy < 0);
+      buddy.classList.add("walk");
+      if (!reduce && !stepT) stepT = setInterval(() => { f = !f; buddy.classList.toggle("f2", f); }, 140);
+      clearTimeout(walkT);
+      walkT = setTimeout(() => { buddy.classList.remove("walk", "up", "f2"); clearInterval(stepT); stepT = null; }, 220);
+    }
+    const atEnd = prog > .97;
+    tip.textContent = atEnd ? "you made it! say hi 👋" : "back to top ↑";
+    tip.classList.toggle("on", atEnd);
+  };
+  addEventListener("scroll", moveBuddy, {passive: true}); addEventListener("resize", moveBuddy); moveBuddy();
+  buddy.addEventListener("click", () => scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}));
 
   /* ---------- typing ---------- */
   const roles = ["Frontend Developer", "React & TypeScript", "Software Engineer", "UI that feels good"];
