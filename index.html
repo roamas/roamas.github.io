@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roaa Almasalmah · Frontend Developer</title>
-<meta name="description" content="Roaa Almasalmah — Frontend Developer building responsive, accessible web apps with React and TypeScript.">
+<title>Roaa Almasalmah · Software Engineer</title>
+<meta name="description" content="Roaa Almasalmah — Software Engineer. I build web apps with React and TypeScript, and turn messy data into clear reports with Python, SQL and Excel.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roamas.github.io/">
 <meta property="og:title" content="Roaa's Portfolio">
 <meta property="og:site_name" content="roamas.github.io">
-<meta property="og:description" content="Frontend Developer building responsive, accessible web apps with React and TypeScript.">
+<meta property="og:description" content="Software Engineer. I build web apps with React and TypeScript, and turn messy data into clear reports with Python, SQL and Excel.">
 <meta property="og:image" content="https://roamas.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -161,6 +161,28 @@ h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-2px;margin:
 .note{position:absolute;bottom:8px;right:12px;font-size:11px;color:#71717a}
 .board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;height:100%;max-height:230px;border-radius:8px;overflow:hidden}
 .board div{display:grid;place-items:center;font-size:clamp(13px,2vw,20px);line-height:1;cursor:pointer;transition:background .15s}
+/* featured data project: wide card with a pipeline drawing */
+.proj.wide{grid-column:1/-1;flex-direction:row}
+.proj.wide .vis{flex:1.1;aspect-ratio:auto;min-height:260px;border-bottom:0;border-right:1px solid var(--line)}
+.proj.wide .pbody{flex:1}
+.pipe{width:100%;max-width:440px;display:grid;grid-template-columns:auto 22px auto 22px auto 22px auto;align-items:center;gap:6px}
+.srcs{display:grid;gap:8px}
+.src{font-size:11px;font-weight:700;padding:6px 9px;border-radius:7px;background:#18181b;border:1px solid var(--line);color:var(--soft);text-align:center;position:relative}
+.src::after{content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:#f87171}
+.arr{height:2px;background:linear-gradient(90deg,var(--line),var(--v2));position:relative;overflow:hidden}
+.arr::after{content:"";position:absolute;top:-1px;left:-30%;width:30%;height:4px;background:var(--v2);border-radius:2px;animation:flow 1.8s linear infinite}
+@keyframes flow{to{left:100%}}
+.step{display:grid;place-items:center;gap:6px;font-size:10.5px;color:var(--mut);text-align:center}
+.py{width:46px;height:46px;border-radius:12px;background:var(--v3);display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.db{width:42px;height:50px;border-radius:50%/10px;background:linear-gradient(var(--v),var(--v3));box-shadow:inset 0 9px 0 -2px rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.rep{width:64px;background:#fafafa;border-radius:6px;padding:7px;display:grid;gap:4px}
+.rep i{display:block;height:4px;border-radius:2px;background:#d4d4d8}.rep .h{width:70%;height:6px;background:#18181b}
+.bars{display:flex;align-items:flex-end;gap:3px;height:26px}.bars b{flex:1;background:var(--v);border-radius:2px 2px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#18181b;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat strong{display:block;font-size:20px;color:var(--v2);line-height:1.2}.stat span{font-size:12px;color:var(--mut)}
+@media (max-width:860px){.proj.wide{flex-direction:column}.proj.wide .vis{border-right:0;border-bottom:1px solid var(--line);min-height:220px}}
+@media (max-width:420px){.pipe{grid-template-columns:auto 12px auto 12px auto 12px auto;gap:4px}.py{width:38px;height:38px}.rep{width:52px}}
 .board .d{background:#4c1d95}.board .w{background:#c4b5fd}.board .sel{background:#f0abfc!important}
 
 /* contact */
@@ -216,8 +238,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   <div>
     <p class="hi">Hi, I'm</p>
     <h1>Roaa Almasalmah</h1>
-    <p class="type" aria-label="Frontend Developer"><span class="t" id="typed"></span><span class="c"></span></p>
-    <p class="intro">I build responsive, accessible web apps with React and TypeScript — and I like owning a feature from the first sketch to the last bug fix.</p>
+    <p class="type" aria-label="Software Engineer"><span class="t" id="typed"></span><span class="c"></span></p>
+    <p class="intro">I build responsive web apps with React and TypeScript, and I turn messy data into clean, trusted reports with Python, SQL and Excel.</p>
     <div class="cta">
       <a class="btn p" href="#projects">View my work</a>
       <a class="btn" href="Roaa_Almasalmah_CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -240,7 +262,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <section id="about"><div class="wrap about">
   <div class="rv">
     <h2>About Me</h2>
-    <p>I'm a Software Engineering graduate and frontend developer who loves turning ideas into interfaces people enjoy using. My graduation project — an AI-powered CV builder — taught me how to take a product from a blank screen to something real users test and break.</p>
+    <p>I'm a Software Engineering graduate who works on both sides of a product: the interface people use, and the data behind it. My graduation project, an AI-powered CV builder, taught me to take an app from a blank screen to something real users test and break. My data project taught me to clean and link messy exports, check every number, and automate the report so it takes one command instead of one day.</p>
     <p>I'm comfortable across the stack with Firebase, MySQL and REST APIs, and I work with an AI-first workflow using tools like Claude Code and Cursor. I learn new tools fast and enjoy small, fast-moving teams.</p>
   </div>
   <div class="code rv" id="codecard" aria-label="Quick facts about Roaa">
@@ -248,7 +270,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     <pre id="codeout" aria-hidden="true"></pre>
     <ul class="sr">
       <li>Location: Riyadh, Saudi Arabia</li><li>Degree: B.Eng. Software Engineering, 2026</li>
-      <li>Focus: React, TypeScript, accessible UI</li><li>Languages: Arabic, English</li><li>Open to work</li>
+      <li>Focus: React, TypeScript, SQL, Python</li><li>Languages: Arabic, English</li><li>Open to work</li>
     </ul>
   </div>
 </div></section>
@@ -266,6 +288,31 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <section id="projects" style="padding-top:0"><div class="wrap">
   <h2 class="rv">Projects</h2>
   <div class="projs">
+    <article class="proj wide rv">
+      <div class="vis">
+        <div class="pipe" aria-hidden="true">
+          <div class="srcs"><span class="src">SAP</span><span class="src">Oracle</span><span class="src">Excel</span></div>
+          <i class="arr"></i>
+          <div class="step"><span class="py">Py</span>clean</div>
+          <i class="arr"></i>
+          <div class="step"><span class="db">SQL</span>model</div>
+          <i class="arr"></i>
+          <div class="step"><div class="rep"><i class="h"></i><div class="bars"><b style="height:55%"></b><b style="height:80%"></b><b style="height:45%"></b><b style="height:100%"></b></div><i></i></div>report</div>
+        </div>
+        <span class="note">illustration</span>
+      </div>
+      <div class="pbody">
+        <h3>Client Data Consolidation &amp; Reporting Pipeline</h3><p class="at">Data analytics project</p>
+        <p>Messy client exports from SAP, Oracle and Excel go in; one trusted dataset and a monthly report come out. A Python pipeline fixes conflicting formats and logs every change, a SQL star schema checks integrity, and one command builds the formatted Excel report. Uses simulated client data.</p>
+        <div class="stats">
+          <div class="stat"><strong>19</strong><span>data quality checks</span></div>
+          <div class="stat"><strong>9,277</strong><span>clean sales lines</span></div>
+          <div class="stat"><strong>1</strong><span>command per report</span></div>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Data Cleaning</span><span class="tag">Data Modeling</span></div>
+        <a class="btn" href="https://github.com/roamas/client-data-consolidation" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </article>
     <article class="proj rv">
       <div class="vis">
         <div class="mock" aria-hidden="true">
@@ -295,7 +342,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 
 <section class="contact" id="contact" style="padding-top:0"><div class="wrap rv">
   <h2>Let's build something together</h2>
-  <p class="lead">I'm open to frontend and full-stack roles in Riyadh or remote. The fastest way to reach me is email.</p>
+  <p class="lead">I'm open to frontend and data analyst roles in Riyadh or remote. The fastest way to reach me is email.</p>
   <div class="clist">
     <div class="ci"><div><small>Email</small><a href="mailto:roamas16@gmail.com">roamas16@gmail.com</a></div><button class="copy" data-copy="roamas16@gmail.com">Copy</button></div>
     <div class="ci"><div><small>Phone</small><a href="tel:+966537610420">+966 53 761 0420</a></div><button class="copy" data-copy="+966537610420">Copy</button></div>
@@ -408,7 +455,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
     ['  location: ', '<span class="s">"Riyadh, Saudi Arabia"</span>', ','],
     ['  degree: ', '<span class="s">"B.Eng. Software Engineering"</span>', ','],
     ['  graduated: ', '<span class="b">2026</span>', ','],
-    ['  focus: [', '<span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"accessible UI"</span>', '],'],
+    ['  focus: [', '<span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"SQL"</span>, <span class="s">"Python"</span>', '],'],
     ['  languages: [', '<span class="s">"Arabic"</span>, <span class="s">"English"</span>', '],'],
     ['  openToWork: ', '<span class="b">true</span>', ','],
     ['};  <span class="cm">// say hi 👋</span>']
@@ -470,7 +517,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   buddy.addEventListener("click", () => scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}));
 
   /* ---------- typing ---------- */
-  const roles = ["Frontend Developer", "React & TypeScript", "Software Engineer", "UI that feels good"];
+  const roles = ["Software Engineer", "React & TypeScript", "SQL & Python", "Clean data, clear UI"];
   const typed = document.getElementById("typed");
   if (reduce) typed.textContent = roles[0];
   else {
@@ -489,8 +536,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   /* ---------- skills ---------- */
   const skills = [
     ["Frontend", "Interfaces & components", ["HTML","CSS","JavaScript","TypeScript","React","React Native","Angular","jQuery","Tailwind CSS","PrimeReact"]],
-    ["Back end & data", "APIs, auth & storage", ["Firebase Auth","Cloud Storage","MySQL","REST APIs","C++","Data structures","Algorithms","System design"]],
-    ["Tools & workflow", "How I ship", ["Git","GitHub","Claude Code","Cursor","Codex","Gemini API","Responsive design","Cross-browser testing","Debugging"]]
+    ["Data analysis", "From messy data to answers", ["SQL","CTEs","Window functions","Python","pandas","Excel","Data cleaning","Star schema","Report automation"]],
+    ["Back end & tools", "APIs, storage & workflow", ["Firebase","MySQL","REST APIs","Git","GitHub","Claude Code","Cursor","Debugging"]]
   ];
   document.getElementById("cards").innerHTML = skills.map(([h, s, t]) =>
     `<div class="card rv"><h3>${h}</h3><p class="sub">${s}</p><div class="tags">${t.map(x => `<span class="tag">${x}</span>`).join("")}</div></div>`).join("");
@@ -506,7 +553,8 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   const journey = [
     ["2026", "B.Eng. Software Engineering", "International University for Science and Technology (IUST), Syria", "Graduated with a focus on software engineering, data structures, algorithms and system design."],
     ["2026", "AI-Powered CV Builder", "Graduation project", "Built a React + TypeScript app with Gemini AI and an ATS scoring engine, tested it with real users and fixed what they reported."],
-    ["Now", "Frontend Developer", "Open to work · Riyadh or remote", "Looking for a team where I can build polished, accessible products and keep growing."]
+    ["2026", "Client Data Consolidation Pipeline", "Data analytics project", "Cleaned and linked SAP, Oracle and Excel exports with Python, modeled them in SQL, and automated the monthly Excel report."],
+    ["Now", "Software Engineer", "Open to work · Riyadh or remote", "Looking for a team where I can build polished products, turn data into clear answers, and keep growing."]
   ];
   const tl = document.getElementById("tl");
   tl.insertAdjacentHTML("beforeend", journey.map(([y, h, a, p]) =>
